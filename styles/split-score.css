@@ -1,0 +1,161 @@
+/* Yahoo Fantasy Baseball Splits — all classes prefixed .yfbs- to avoid collisions */
+
+/* ── New column header ─────────────────────────────────────────────────────── */
+
+.yfbs-th {
+  background-color: #eef5ff !important;
+  color: #2563eb !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  padding: 8px 10px !important;
+  text-align: center !important;
+}
+
+.yfbs-star {
+  font-size: 9px;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+.yfbs-cell {
+  vertical-align: middle !important;
+  padding: 6px 10px !important;
+  text-align: center !important;
+}
+
+/* ── Grade badge ───────────────────────────────────────────────────────────── */
+
+.yfbs-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.yfbs-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  min-width: 34px;
+  text-align: center;
+  cursor: default;
+  user-select: none;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.yfbs-grade-a { background: #d1fae5; color: #065f46; }
+.yfbs-grade-b { background: #dbeafe; color: #1e40af; }
+.yfbs-grade-c { background: #fef9c3; color: #854d0e; }
+.yfbs-grade-d { background: #fee2e2; color: #991b1b; }
+/* F: the floor grade — a filled red so it reads as clearly worse than D's tint. */
+.yfbs-grade-f { background: #991b1b; color: #fff; }
+
+/* ── Tooltip ───────────────────────────────────────────────────────────────── */
+
+.yfbs-tooltip {
+  display: none;
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  background: #1e293b;
+  color: #f1f5f9;
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 9999;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  min-width: 215px;
+  pointer-events: none;
+  line-height: 1.45;
+}
+
+/* Arrow pointing LEFT (tooltip is to the right of the badge) */
+.yfbs-tooltip::before {
+  content: '';
+  position: absolute;
+  top: var(--yfbs-arrow-top, 50%);
+  transform: translateY(-50%);
+  right: 100%;
+  border: 6px solid transparent;
+  border-right-color: #1e293b;
+}
+
+/* Arrow pointing RIGHT when tooltip flips left (.yfbs-flip added by JS) */
+.yfbs-wrap.yfbs-flip .yfbs-tooltip::before {
+  right: auto;
+  left: 100%;
+  border-right-color: transparent;
+  border-left-color: #1e293b;
+}
+
+/* ── Tooltip internal layout ───────────────────────────────────────────────── */
+
+.yfbs-tip-section {
+  margin-bottom: 9px;
+}
+
+.yfbs-tip-section:last-child {
+  margin-bottom: 0;
+}
+
+.yfbs-tip-header {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #334155;
+}
+
+.yfbs-tip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 3px;
+}
+
+.yfbs-tip-row:last-child {
+  margin-bottom: 0;
+}
+
+.yfbs-tip-label {
+  color: #94a3b8;
+}
+
+.yfbs-tip-val {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ── Value colors (batter's POV: green = good for batter) ──────────────────── */
+
+.yfbs-good { color: #4ade80; }
+.yfbs-mid  { color: #facc15; }
+.yfbs-bad  { color: #f87171; }
+.yfbs-dim  { color: #64748b; font-weight: 400; }
+
+em.yfbs-note {
+  font-style: italic;
+  font-weight: 400;
+  color: #64748b;
+  margin-left: 3px;
+  font-size: 10px;
+}
+
+/* ── Loading / no-data states ──────────────────────────────────────────────── */
+
+.yfbs-loading {
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.yfbs-na {
+  color: #cbd5e1;
+  font-size: 14px;
+}

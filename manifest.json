@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Yahoo Fantasy Baseball Splits",
+  "version": "0.1.0",
+  "description": "Adds a split-aware matchup Edge score to Yahoo Fantasy Baseball",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://baseball.fantasysports.yahoo.com/*",
+    "https://statsapi.mlb.com/*",
+    "https://baseballsavant.mlb.com/*",
+    "https://api.open-meteo.com/*",
+    "https://archive-api.open-meteo.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://baseball.fantasysports.yahoo.com/*"],
+      "js": ["content/matchup-injector.js"],
+      "css": ["styles/split-score.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
